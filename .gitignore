@@ -1,0 +1,10 @@
+node_modules/
+*.coverage.json
+.env*
+playwright-report/
+test-results/
+dist/
+.next/
+preview*.html
+*.log
+.DS_Store

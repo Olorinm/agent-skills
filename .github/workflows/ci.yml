@@ -1,0 +1,24 @@
+name: Preview
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --prefix tests
+      - if: runner.os == 'Linux'
+        run: npx --yes playwright@1.63.0 install --with-deps chromium --only-shell
+      - run: node skills/ui-diff-preview/scripts/preview.mjs setup
+      - run: node skills/ui-diff-preview/scripts/preview.mjs doctor
+      - run: node tests/run.mjs
+      - run: npx --yes skills@1.12.2 add . --list

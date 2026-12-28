@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Studio</title>
+    <style>
+      @import 'base.css';
+      h2 {
+        background: url('./icons/mark.svg') no-repeat left center;
+        background-size: 18px;
+        padding-left: 28px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h2>Design review</h2>
+      <p>Choose a version for the next release.</p>
+      <button data-key="details">View details</button>
+      <section hidden>
+        <p>Ready for review</p>
+        <input aria-label="Name" placeholder="Name" />
+      </section>
+    </main>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

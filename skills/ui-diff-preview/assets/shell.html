@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UI comparison</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :root {
+        color-scheme: light;
+        --bg: #f7f8fa;
+        --panel: #fff;
+        --fg: #20252b;
+        --sub: #636b76;
+        --line: #dfe3e9;
+        --active: #e6ecf4;
+        --accent: #265fb1;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+        --bg: #141518;
+        --panel: #1b1d21;
+        --fg: #f1f2f4;
+        --sub: #adb3bd;
+        --line: #33363c;
+        --active: #343c48;
+        --accent: #95bbf7;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+      }
+      header,
+      .row,
+      .group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header {
+        height: 58px;
+        padding: 0 20px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        overflow: auto;
+        white-space: nowrap;
+      }
+      header strong {
+        max-width: 28vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex-shrink: 0;
+        margin-right: 10px;
+      }
+      .group {
+        gap: 2px;
+        border: 1px solid var(--line);
+        padding: 3px;
+        border-radius: 10px;
+      }
+      button,
+      select {
+        color: var(--sub);
+        background: transparent;
+        cursor: pointer;
+        border: none;
+        font: inherit;
+        font-size: 13px;
+        padding: 5px 10px;
+        border-radius: 7px;
+      }
+      select {
+        background: var(--panel);
+        border: 1px solid var(--line);
+      }
+      button:hover,
+      button[aria-pressed='true'] {
+        color: var(--fg);
+        background: var(--active);
+      }
+      #theme {
+        margin-left: auto;
+      }
+      #tools {
+        padding: 10px 18px;
+        height: 56px;
+        overflow: auto;
+        white-space: nowrap;
+      }
+      #gallery {
+        display: grid;
+        max-width: 1500px;
+        margin: auto;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 32px;
+        padding: 32px 24px;
+      }
+      nav {
+        position: sticky;
+        top: 90px;
+        align-self: start;
+        display: grid;
+        gap: 10px;
+      }
+      a {
+        color: var(--sub);
+        text-decoration: none;
+      }
+      a:hover,
+      .jump {
+        color: var(--accent);
+      }
+      h2 {
+        font-size: 22px;
+        letter-spacing: -0.5px;
+        margin: 0 0 14px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 0;
+      }
+      p,
+      small,
+      figcaption {
+        color: var(--sub);
+      }
+      section {
+        scroll-margin-top: 82px;
+        margin-bottom: 36px;
+      }
+      article {
+        padding: 18px 0 26px;
+        border-top: 1px solid var(--line);
+      }
+      .jump {
+        margin-left: auto;
+      }
+      .pair,
+      #panes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      figure,
+      .pane {
+        margin: 0;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      figcaption,
+      .label {
+        padding: 9px 14px;
+        font-size: 12px;
+        color: var(--sub);
+      }
+      figure button {
+        width: 100%;
+        padding: 18px 10px 26px;
+        cursor: zoom-in;
+      }
+      figure img {
+        max-width: 100%;
+        height: auto;
+        vertical-align: middle;
+      }
+      figure p {
+        padding: 0 14px;
+      }
+      #panes {
+        height: calc(100dvh - 114px);
+        padding: 0 16px 14px;
+      }
+      #panes:not([data-mode='split']) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pane {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .label {
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+      }
+      .wrap {
+        overflow: auto;
+        flex: 1;
+        min-height: 0;
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        margin: auto;
+        height: 100%;
+        border: none;
+      }
+      dialog {
+        background: var(--panel);
+        color: var(--fg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        max-width: 96vw;
+        max-height: 92vh;
+      }
+      dialog::backdrop {
+        background: #0009;
+      }
+      dialog img {
+        display: block;
+        max-width: 88vw;
+        max-height: 78vh;
+        cursor: zoom-in;
+      }
+      dialog img.full {
+        max-width: none;
+        max-height: none;
+        cursor: zoom-out;
+      }
+      #notes {
+        position: fixed;
+        right: 24px;
+        bottom: 20px;
+        max-width: 340px;
+        white-space: pre-wrap;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+        z-index: 4;
+      }
+      @media (max-width: 850px) {
+        #gallery {
+          display: block;
+          padding: 20px;
+        }
+        nav {
+          display: none;
+        }
+        header strong {
+          display: none;
+        }
+        .pair {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong id="title"></strong>
+      <div id="views" class="group"></div>
+      <div id="theme" class="group"></div>
+    </header>
+    <main id="gallery">
+      <nav></nav>
+      <div id="sections"></div>
+    </main>
+    <div id="interactive" hidden>
+      <div class="row" id="tools"><div class="group" id="mode"></div></div>
+      <div id="panes"></div>
+    </div>
+    <dialog id="zoom"><button id="close">✕</button><img alt="" /></dialog>
+    <div id="notes" hidden></div>
+    <script type="application/json" id="model">
+      __MODEL__
+    </script>
+    <script>
+      __CLIENT__
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "ui-diff-preview",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "playwright": "1.63.0",
+    "parse5": "7.3.0",
+    "postcss": "8.5.12",
+    "postcss-value-parser": "4.2.0",
+    "parse-srcset": "1.0.2",
+    "mime-types": "3.0.2",
+    "esbuild": "0.27.3"
+  }
+}

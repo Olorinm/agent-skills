@@ -1,0 +1,18 @@
+{
+  "title": "Design review",
+  "sections": [
+    {
+      "title": "Details",
+      "items": [
+        { "id": "card", "title": "Summary", "selector": "main" },
+        {
+          "id": "form",
+          "title": "Expanded form",
+          "actions": [{ "click": "button" }],
+          "selector": "section"
+        }
+      ]
+    }
+  ],
+  "annotations": [{ "selector": "button", "label": "Details", "detail": "Choose the person who will review this change" }]
+}

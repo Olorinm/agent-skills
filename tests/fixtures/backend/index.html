@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Inbox</title>
+    <style>
+      html[data-theme='dark'] {
+        background: #25272a;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <main><h2>Loading</h2></main>
+    <script>
+      Promise.all([
+        fetch('/api/list').then((res) => res.json()),
+        new Promise((done) => {
+          new WebSocket('ws://localhost:9000/updates').onmessage = (e) => done(e.data)
+        }),
+      ]).then(([item, state]) => {
+        document.querySelector('main').innerHTML =
+          '<h2>' +
+          item.title +
+          '</h2><button data-key="status">' +
+          state +
+          '</button><section hidden>Updated</section>'
+        document.querySelector('button').onclick = () => {
+          document.querySelector('section').hidden = false
+        }
+      })
+    </script>
+  </body>
+</html>
